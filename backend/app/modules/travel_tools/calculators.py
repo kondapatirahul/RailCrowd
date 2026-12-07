@@ -1,33 +1,23 @@
-"""Register public journey planning calculators with bounded inputs."""
-from flask import abort, render_template, request
-from . import budget, departure, duration, luggage, water, meal, fare_split
+from importlib import import_module
+from importlib.util import find_spec
+from flask import render_template, request, abort
 
-TOOLS = {
-    'budget': ('Travel budget', budget.calculate),
-    'departure': ('Departure buffer', departure.calculate),
-    'duration': ('Journey duration', duration.calculate),
-    'luggage': ('Luggage allowance planner', luggage.calculate),
-    'water': ('Water packing calculator', water.calculate),
-    'meal': ('Meal budget planner', meal.calculate),
-    'fare_split': ('Group fare splitter', fare_split.calculate),
-}
-
+TOOLS = {"budget": "Journey budget", "departure": "Departure countdown", "duration": "Journey duration", "water": "Water packing estimate", "luggage": "Luggage weight planner"}
 
 def register_calculators(bp):
-    @bp.get('/calculators')
+    @bp.get("/calculators/")
     def calculators():
-        return render_template('travel_tools/calculators.html', tools={key: value[0] for key, value in TOOLS.items()})
+        return render_template("travel_tools/calculators.html", tools={key: label for key, label in TOOLS.items() if find_spec(f"{__package__}.{key}")})
 
-    @bp.route('/calculators/<tool>', methods=['GET', 'POST'])
+    @bp.route("/calculators/<tool>", methods=["GET", "POST"])
     def calculator(tool):
-        if tool not in TOOLS:
+        if tool not in TOOLS or not find_spec(f"{__package__}.{tool}"):
             abort(404)
-        title, calculate = TOOLS[tool]
-        values = request.form if request.method == 'POST' else {}
+        module = import_module(f"{__package__}.{tool}")
         result = error = None
-        if request.method == 'POST':
+        if request.method == "POST":
             try:
-                result = calculate(values)
-            except ValueError:
-                error = 'Enter valid values within the indicated limits.'
-        return render_template(f'travel_tools/{tool}.html', title=title, values=values, result=result, error=error)
+                result = module.calculate(request.form)
+            except (ValueError, TypeError, OverflowError):
+                error = "Enter valid values within the indicated limits."
+        return render_template(f"travel_tools/{tool}.html", title=TOOLS[tool], result=result, error=error, values=request.form)
