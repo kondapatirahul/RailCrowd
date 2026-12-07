@@ -55,3 +55,7 @@ python -m pytest -q
 ## Limitations
 
 The initial train catalog is illustrative, not a verified official timetable. The app does not provide live train running status, PNR, ticket booking, or official occupancy. Crowd estimates require recent approved community reports; otherwise the UI displays “No recent reports.”
+
+## Travel tools and analytics
+
+See [travel checklist](docs/TRAVEL_CHECKLIST.md) and [analytics guide](docs/ANALYTICS_GUIDE.md).
