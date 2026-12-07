@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %}Passenger workspace{% endblock %}
+{% block content %}
+<h1>Passenger workspace</h1>
+<p>Organize a journey using private, browser-local planning lists. Lists are not synced to your RailCrowd account.</p>
+<div class="row g-3">
+{% for tool in workspaces %}
+<div class="col-md-6"><section class="card card-body h-100"><h2 class="h5">{{ tool.title }}</h2><p>{{ tool.description }}</p><a class="btn btn-outline-primary align-self-start" href="{{ url_for('travel_tools.workspace_page', key=tool.key) }}">Open {{ tool.title }}</a></section></div>
+{% else %}<p>No workspaces are installed yet.</p>{% endfor %}
+</div>
+<a class="btn btn-link mt-3" href="{{ url_for('travel_tools.index') }}">Back to travel checklist</a>
+{% endblock %}
