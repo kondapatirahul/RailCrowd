@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block title %}Coach comparison{% endblock %}
+{% block content %}
+<h1>Coach comparison</h1><p>Approved observations grouped by coach type. Community reports are not live occupancy measurements.</p>
+{% include "analytics/filters.html" %}
+{% include "analytics/groups.html" %}
+<p><a href="{{ url_for('analytics.coach_stats_csv', days=days, train=train) }}">Download CSV</a></p>
+{% endblock %}

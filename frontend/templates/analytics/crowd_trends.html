@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block title %}Crowd trends{% endblock %}
+{% block content %}
+<h1>Crowd trends</h1><p>Daily approved crowd observations. Community reports are not live occupancy measurements.</p>
+{% include "analytics/filters.html" %}
+{% include "analytics/groups.html" %}
+<p><a href="{{ url_for('analytics.crowd_trends_csv', days=days, train=train) }}">Download CSV</a></p>
+{% endblock %}
