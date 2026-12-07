@@ -1,0 +1,2 @@
+.rc-workspace[data-workspace] [data-summary] { border-left: 3px solid #9b7131; padding-left: 0.85rem; line-height: 1.8; }
+.rc-workspace [data-entry-form] > div + div { margin-top: 0.65rem; }
