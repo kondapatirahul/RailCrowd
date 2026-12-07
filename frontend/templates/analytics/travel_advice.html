@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block title %}Travel planning insights{% endblock %}
+{% block content %}
+<h1>Travel planning insights</h1><p>Historical crowd observations by train. Community reports are not live occupancy measurements.</p>
+{% include "analytics/filters.html" %}
+{% include "analytics/groups.html" %}
+<p><a href="{{ url_for('analytics.travel_advice_csv', days=days, train=train) }}">Download CSV</a></p>
+{% endblock %}
