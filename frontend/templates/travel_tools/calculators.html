@@ -1,0 +1,3 @@
+{% extends "layouts/base.html" %}
+{% block title %}Journey calculators{% endblock %}
+{% block content %}<h1>Journey calculators</h1><p>Planning estimates only; confirm official railway information before travelling.</p><div class="row g-3">{% for key, label in tools.items() %}<div class="col-sm-6 col-lg-4"><a class="card card-body h-100 text-decoration-none" href="{{ url_for('travel_tools.calculator', tool=key) }}">{{ label }}</a></div>{% endfor %}</div>{% endblock %}
