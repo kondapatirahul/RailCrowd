@@ -11,6 +11,8 @@ STATIONS=[("VSKP","Visakhapatnam","Visakhapatnam","Andhra Pradesh"),("RJY","Raja
 TRAINS=[("12727","Godavari Express","Express","VSKP","SC"),("12728","Godavari Express","Express","SC","VSKP"),("12740","Vishakha Express","Express","VSKP","SC"),("12741","Vishakha Express","Express","SC","VSKP"),("12805","Janmabhoomi Express","Express","VSKP","SC"),("17225","Amaravati Express","Express","VSKP","HYB"),("12603","Chennai Express","Express","MAS","HYB"),("12608","Lalbagh Express","Express","SBC","MAS"),("12759","Charminar Express","Express","MAS","HYB"),("12839","Howrah Mail","Mail/Express","MAS","NDLS")]
 def seed_database():
  app=create_app()
+ if not (app.debug or app.testing):
+  raise RuntimeError("Demo seeding is restricted to development and testing.")
  with app.app_context():
   # Increment 20 added nullable audit columns. Add them safely for existing
   # local databases created from Increment 19 before creating new tables.
