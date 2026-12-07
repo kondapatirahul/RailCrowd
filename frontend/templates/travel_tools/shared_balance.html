@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="total">Total expense (INR)</label>
+<input class="form-control" id="total" name="total" type="number" min="0" max="1000000" step="0.01" required value="{{ values.get('total', '') }}"></div>
+<div><label class="form-label" for="people">Participants</label>
+<input class="form-control" id="people" name="people" type="number" min="1" max="100" step="1" required value="{{ values.get('people', '') }}"></div>
+<div><label class="form-label" for="paid">Amount you already paid (INR)</label>
+<input class="form-control" id="paid" name="paid" type="number" min="0" max="1000000" step="0.01" required value="{{ values.get('paid', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Rounded estimate; settle any remaining paise separately.</p>{% endblock %}
