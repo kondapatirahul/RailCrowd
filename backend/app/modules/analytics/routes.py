@@ -6,7 +6,8 @@ from .metrics import grouped
 
 
 def period():
-    return request.args.get("days", 30, type=int) if request.args.get("days", 30, type=int) in (7, 30, 90) else 30
+    days = request.args.get("days", 30, type=int)
+    return days if days in (7, 30, 90) else 30
 
 
 @analytics_bp.get("/history")
@@ -29,18 +30,10 @@ def crowd_trends():
 
 @analytics_bp.get("/crowd_trends.csv")
 def crowd_trends_csv():
-    import csv
-    from io import StringIO
-    from flask import Response
     from .crowd_trends import build
     from .repository import crowd_trends_rows
-    output = StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["Group", "Reports", "Busy reports", "Mean score"])
-    for label, stats in build(crowd_trends_rows(period(), request.args.get("train", "").strip()[:10])):
-        safe_label = "'" + label if label.startswith(("=", "+", "-", "@", "\t", "\r")) else label
-        writer.writerow([safe_label, stats["count"], stats["busy"], stats["average"]])
-    return Response(output.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=crowd_trends.csv"})
+    from .csv_export import export_groups
+    return export_groups(build(crowd_trends_rows(period(), request.args.get("train", "").strip()[:10])), "crowd_trends.csv")
 
 
 @analytics_bp.get("/station_stats")
@@ -55,18 +48,10 @@ def station_stats():
 
 @analytics_bp.get("/station_stats.csv")
 def station_stats_csv():
-    import csv
-    from io import StringIO
-    from flask import Response
     from .station_stats import build
     from .repository import station_stats_rows
-    output = StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["Group", "Reports", "Busy reports", "Mean score"])
-    for label, stats in build(station_stats_rows(period(), request.args.get("train", "").strip()[:10])):
-        safe_label = "'" + label if label.startswith(("=", "+", "-", "@", "\t", "\r")) else label
-        writer.writerow([safe_label, stats["count"], stats["busy"], stats["average"]])
-    return Response(output.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=station_stats.csv"})
+    from .csv_export import export_groups
+    return export_groups(build(station_stats_rows(period(), request.args.get("train", "").strip()[:10])), "station_stats.csv")
 
 
 @analytics_bp.get("/coach_stats")
@@ -81,18 +66,10 @@ def coach_stats():
 
 @analytics_bp.get("/coach_stats.csv")
 def coach_stats_csv():
-    import csv
-    from io import StringIO
-    from flask import Response
     from .coach_stats import build
     from .repository import coach_stats_rows
-    output = StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["Group", "Reports", "Busy reports", "Mean score"])
-    for label, stats in build(coach_stats_rows(period(), request.args.get("train", "").strip()[:10])):
-        safe_label = "'" + label if label.startswith(("=", "+", "-", "@", "\t", "\r")) else label
-        writer.writerow([safe_label, stats["count"], stats["busy"], stats["average"]])
-    return Response(output.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=coach_stats.csv"})
+    from .csv_export import export_groups
+    return export_groups(build(coach_stats_rows(period(), request.args.get("train", "").strip()[:10])), "coach_stats.csv")
 
 
 @analytics_bp.get("/travel_advice")
@@ -107,15 +84,7 @@ def travel_advice():
 
 @analytics_bp.get("/travel_advice.csv")
 def travel_advice_csv():
-    import csv
-    from io import StringIO
-    from flask import Response
     from .travel_advice import build
     from .repository import travel_advice_rows
-    output = StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["Group", "Reports", "Busy reports", "Mean score"])
-    for label, stats in build(travel_advice_rows(period(), request.args.get("train", "").strip()[:10])):
-        safe_label = "'" + label if label.startswith(("=", "+", "-", "@", "\t", "\r")) else label
-        writer.writerow([safe_label, stats["count"], stats["busy"], stats["average"]])
-    return Response(output.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=travel_advice.csv"})
+    from .csv_export import export_groups
+    return export_groups(build(travel_advice_rows(period(), request.args.get("train", "").strip()[:10])), "travel_advice.csv")

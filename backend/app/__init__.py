@@ -22,6 +22,8 @@ def create_app(config_object: Any | None = None) -> Flask:
         selected_config.apply_environment(app)
         if config_name == "production": selected_config.validate(app)
     elif isinstance(config_object, dict):
+        from backend.app.config import Config, TestingConfig
+        app.config.from_object(TestingConfig if config_object.get("TESTING") else Config)
         app.config.from_mapping(config_object)
     else:
         app.config.from_object(config_object)
@@ -62,6 +64,8 @@ def create_app(config_object: Any | None = None) -> Flask:
     import backend.app.models.incident  # noqa: F401
     from backend.app.modules.analytics import analytics_bp
     app.register_blueprint(analytics_bp)
+    from backend.app.modules.travel_tools import travel_tools_bp
+    app.register_blueprint(travel_tools_bp)
     return app
 
 __all__ = ["create_app"]

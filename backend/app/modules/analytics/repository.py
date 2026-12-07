@@ -15,20 +15,24 @@ def observations(days=30, user_id=None):
 
 
 def crowd_trends_rows(days, train):
-    rows = observations(days)
-    return [row for row in rows if not train or row.train_number == train]
+    return filtered_observations(days, train)
 
 
 def station_stats_rows(days, train):
-    rows = observations(days)
-    return [row for row in rows if not train or row.train_number == train]
+    return filtered_observations(days, train)
 
 
 def coach_stats_rows(days, train):
-    rows = observations(days)
-    return [row for row in rows if not train or row.train_number == train]
+    return filtered_observations(days, train)
 
 
 def travel_advice_rows(days, train):
-    rows = observations(days)
-    return [row for row in rows if not train or row.train_number == train]
+    return filtered_observations(days, train)
+
+
+def filtered_observations(days, train):
+    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    query = select(CrowdReport).where(CrowdReport.observed_at >= cutoff, CrowdReport.status == "approved")
+    if train:
+        query = query.where(CrowdReport.train_number == train)
+    return db.session.execute(query.order_by(CrowdReport.observed_at.desc())).scalars().all()

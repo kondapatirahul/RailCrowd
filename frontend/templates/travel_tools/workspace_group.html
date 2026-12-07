@@ -1,0 +1,10 @@
+{% extends "travel_tools/workspace_base.html" %}
+{% block workspace_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace/group.css') }}">{% endblock %}
+{% block fields %}
+<div><label class="form-label" for="alias">Passenger alias</label><input class="form-control" id="alias" name="alias" type="text" maxlength="100" required></div>
+<div><label class="form-label" for="meeting">Meeting point</label><input class="form-control" id="meeting" name="meeting" type="text" maxlength="100" required></div>
+<div><label class="form-label" for="status">Readiness</label><select class="form-select" id="status" name="status" required><option value="">Choose...</option><option>Not confirmed</option><option>Confirmed</option><option>At meeting point</option></select></div>
+<div><label class="form-label" for="bags">Number of bags</label><input class="form-control" id="bags" name="bags" type="number" min="0" max="20" step="1" required></div>
+{% endblock %}
+{% block columns %}<th scope="col">Passenger alias</th><th scope="col">Meeting point</th><th scope="col">Readiness</th><th scope="col">Number of bags</th>{% endblock %}
+{% block workspace_scripts %}<script type="module" src="{{ url_for('static', filename='js/workspace/group.mjs') }}"></script>{% endblock %}

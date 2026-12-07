@@ -1,0 +1,10 @@
+{% extends "travel_tools/workspace_base.html" %}
+{% block workspace_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace/packing.css') }}">{% endblock %}
+{% block fields %}
+<div><label class="form-label" for="item">Item</label><input class="form-control" id="item" name="item" type="text" maxlength="100" required></div>
+<div><label class="form-label" for="quantity">Quantity</label><input class="form-control" id="quantity" name="quantity" type="number" min="1" max="100" step="1" required></div>
+<div><label class="form-label" for="weight">Weight each (kg)</label><input class="form-control" id="weight" name="weight" type="number" min="0" max="50" step="0.01" required></div>
+<div><label class="form-label" for="state">Status</label><select class="form-select" id="state" name="state" required><option value="">Choose...</option><option>To pack</option><option>Packed</option></select></div>
+{% endblock %}
+{% block columns %}<th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Weight each (kg)</th><th scope="col">Status</th>{% endblock %}
+{% block workspace_scripts %}<script type="module" src="{{ url_for('static', filename='js/workspace/packing.mjs') }}"></script>{% endblock %}

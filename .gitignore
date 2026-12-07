@@ -43,3 +43,8 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# SQLite transaction sidecars
+*.db-shm
+*.db-wal
+*.db-journal
