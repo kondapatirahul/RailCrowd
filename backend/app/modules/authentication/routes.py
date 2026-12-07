@@ -18,7 +18,12 @@ def _safe_local_redirect(target):
     """Accept only same-site absolute paths; reject external and scheme-relative URLs."""
     if not target or not isinstance(target, str):
         return None
-    parsed = urlsplit(target)
+    if any(ord(char) < 32 or ord(char) == 127 for char in target):
+        return None
+    try:
+        parsed = urlsplit(target)
+    except ValueError:
+        return None
     if parsed.scheme or parsed.netloc or not parsed.path.startswith("/"):
         return None
     if parsed.path.startswith("//") or "\\" in target:
@@ -44,7 +49,7 @@ def register():
         email = User.normalize_email(form.email.data)
         existing_user = db.session.execute(
             db.select(User).where(or_(User.username == username, User.email == email))
-        ).scalar_one_or_none()
+        ).scalars().first()
 
         if existing_user:
             if existing_user.username == username:

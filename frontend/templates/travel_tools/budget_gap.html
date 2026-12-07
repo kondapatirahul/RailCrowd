@@ -1,0 +1,8 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="available">Available budget (INR)</label>
+<input class="form-control" id="available" name="available" type="number" min="0" max="1000000" step="0.01" required value="{{ values.get('available', '') }}"></div>
+<div><label class="form-label" for="planned">Planned expenses (INR)</label>
+<input class="form-control" id="planned" name="planned" type="number" min="0" max="1000000" step="0.01" required value="{{ values.get('planned', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">A shortfall means estimated expenses exceed the available budget.</p>{% endblock %}

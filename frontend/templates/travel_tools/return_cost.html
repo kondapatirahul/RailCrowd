@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="outbound">Outbound fare</label>
+<input class="form-control" id="outbound" name="outbound" type="number" min="0" max="100000" step="0.01" required value="{{ values.get('outbound', '') }}"></div>
+<div><label class="form-label" for="return_fare">Return fare</label>
+<input class="form-control" id="return_fare" name="return_fare" type="number" min="0" max="100000" step="0.01" required value="{{ values.get('return_fare', '') }}"></div>
+<div><label class="form-label" for="extras">Other total expenses</label>
+<input class="form-control" id="extras" name="extras" type="number" min="0" max="100000" step="0.01" required value="{{ values.get('extras', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Enter total fares for the whole group, not per-person prices.</p>{% endblock %}

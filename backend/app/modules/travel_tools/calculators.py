@@ -4,6 +4,18 @@ from flask import render_template, request, abort
 
 TOOLS = {"budget": "Journey budget", "departure": "Departure countdown", "duration": "Journey duration", "water": "Water packing estimate", "luggage": "Luggage weight planner"}
 
+# Discover only local, explicitly named calculator catalogue modules.
+GROUPS = {'Essentials': {key: value[0] for key, value in TOOLS.items()}}
+for module in sorted(iter_modules([str(Path(__file__).parent)]), key=lambda item: item.name):
+    if not module.name.startswith('category_'):
+        continue
+    category = import_module(f'{__package__}.{module.name}')
+    if set(TOOLS).intersection(category.TOOLS):
+        raise RuntimeError(f'Duplicate calculator key in {module.name}')
+    TOOLS.update(category.TOOLS)
+    GROUPS[category.TITLE] = {key: value[0] for key, value in category.TOOLS.items()}
+
+
 def register_calculators(bp):
     @bp.get("/calculators/")
     def calculators():
