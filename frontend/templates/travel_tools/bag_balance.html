@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="people">Travellers</label>
+<input class="form-control" id="people" name="people" type="number" min="1" max="100" step="1" required value="{{ values.get('people', '') }}"></div>
+<div><label class="form-label" for="weight">Total luggage weight (kg)</label>
+<input class="form-control" id="weight" name="weight" type="number" min="0" max="10000" step="0.01" required value="{{ values.get('weight', '') }}"></div>
+<div><label class="form-label" for="allowance">Assumed allowance per person (kg)</label>
+<input class="form-control" id="allowance" name="allowance" type="number" min="0" max="1000" step="0.01" required value="{{ values.get('allowance', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Enter your own allowance; this is not an official railway baggage policy.</p>{% endblock %}

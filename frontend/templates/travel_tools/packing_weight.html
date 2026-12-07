@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="clothes">Clothing (kg)</label>
+<input class="form-control" id="clothes" name="clothes" type="number" min="0" max="100" step="0.01" required value="{{ values.get('clothes', '') }}"></div>
+<div><label class="form-label" for="equipment">Equipment (kg)</label>
+<input class="form-control" id="equipment" name="equipment" type="number" min="0" max="100" step="0.01" required value="{{ values.get('equipment', '') }}"></div>
+<div><label class="form-label" for="other">Other items including bag (kg)</label>
+<input class="form-control" id="other" name="other" type="number" min="0" max="100" step="0.01" required value="{{ values.get('other', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Weigh each category separately for a better estimate.</p>{% endblock %}
