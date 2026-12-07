@@ -26,10 +26,3 @@
   .rc-account-nav { align-items: flex-start; }
   .rc-user-name { display: none; }
 }
-
-@media (min-width: 1200px) {
- .rc-navbar .navbar-collapse { flex-wrap: wrap; gap: .5rem; }
- .rc-primary-nav { flex-wrap: wrap; }
- .rc-account-nav { flex: 0 1 auto; }
-}
-.rc-navbar a:focus-visible, .rc-navbar button:focus-visible { outline: 2px solid #087f78; outline-offset: 2px; }
