@@ -60,6 +60,8 @@ def create_app(config_object: Any | None = None) -> Flask:
     import backend.app.models.notification  # noqa: F401
     import backend.app.models.journey  # noqa: F401
     import backend.app.models.incident  # noqa: F401
+    from backend.app.modules.analytics import analytics_bp
+    app.register_blueprint(analytics_bp)
     return app
 
 __all__ = ["create_app"]
