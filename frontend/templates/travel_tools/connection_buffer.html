@@ -1,0 +1,3 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}<div><label class="form-label" for="gap">Minutes between trains</label><input class="form-control" id="gap" name="gap" type="number" min="0" max="1000000" step="1" required value="{{ values.get('gap', '') }}"></div><div><label class="form-label" for="transfer">Minutes needed to transfer</label><input class="form-control" id="transfer" name="transfer" type="number" min="0" max="1000000" step="1" required value="{{ values.get('transfer', '') }}"></div>{% endblock %}
+{% block guidance %}<p class="text-muted">A negative result indicates insufficient transfer time.</p>{% endblock %}
