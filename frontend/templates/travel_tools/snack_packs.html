@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="people">Travellers</label>
+<input class="form-control" id="people" name="people" type="number" min="1" max="100" step="1" required value="{{ values.get('people', '') }}"></div>
+<div><label class="form-label" for="servings">Servings per traveller</label>
+<input class="form-control" id="servings" name="servings" type="number" min="1" max="50" step="1" required value="{{ values.get('servings', '') }}"></div>
+<div><label class="form-label" for="pack">Servings per pack</label>
+<input class="form-control" id="pack" name="pack" type="number" min="1" max="100" step="1" required value="{{ values.get('pack', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Use package serving counts, not dietary recommendations.</p>{% endblock %}
