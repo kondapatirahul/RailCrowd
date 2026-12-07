@@ -1,0 +1,3 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}<div><label class="form-label" for="capacity">Seats available in coach</label><input class="form-control" id="capacity" name="capacity" type="number" min="0" max="1000000" step="1" required value="{{ values.get('capacity', '') }}"></div><div><label class="form-label" for="occupied">Occupied seats</label><input class="form-control" id="occupied" name="occupied" type="number" min="0" max="1000000" step="1" required value="{{ values.get('occupied', '') }}"></div>{% endblock %}
+{% block guidance %}<p class="text-muted">Estimate remaining seats from manually entered counts, not live occupancy.</p>{% endblock %}
