@@ -1,0 +1,10 @@
+{% extends "travel_tools/workspace_base.html" %}
+{% block workspace_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace/expenses.css') }}">{% endblock %}
+{% block fields %}
+<div><label class="form-label" for="item">Expense</label><input class="form-control" id="item" name="item" type="text" maxlength="100" required></div>
+<div><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category" required><option value="">Choose...</option><option>Fare</option><option>Food</option><option>Local transport</option><option>Accommodation</option><option>Other</option></select></div>
+<div><label class="form-label" for="planned">Planned (INR)</label><input class="form-control" id="planned" name="planned" type="number" min="0" max="1000000" step="0.01" required></div>
+<div><label class="form-label" for="actual">Actual (INR)</label><input class="form-control" id="actual" name="actual" type="number" min="0" max="1000000" step="0.01" required></div>
+{% endblock %}
+{% block columns %}<th scope="col">Expense</th><th scope="col">Category</th><th scope="col">Planned (INR)</th><th scope="col">Actual (INR)</th>{% endblock %}
+{% block workspace_scripts %}<script type="module" src="{{ url_for('static', filename='js/workspace/expenses.mjs') }}"></script>{% endblock %}
