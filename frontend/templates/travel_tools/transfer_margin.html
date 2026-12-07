@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="gap">Scheduled connection gap (minutes)</label>
+<input class="form-control" id="gap" name="gap" type="number" min="0" max="10080" step="1" required value="{{ values.get('gap', '') }}"></div>
+<div><label class="form-label" for="walk">Transfer walking time (minutes)</label>
+<input class="form-control" id="walk" name="walk" type="number" min="0" max="10080" step="1" required value="{{ values.get('walk', '') }}"></div>
+<div><label class="form-label" for="buffer">Safety buffer (minutes)</label>
+<input class="form-control" id="buffer" name="buffer" type="number" min="0" max="10080" step="1" required value="{{ values.get('buffer', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Does not account for live delays or platform changes.</p>{% endblock %}
