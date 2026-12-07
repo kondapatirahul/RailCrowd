@@ -1,0 +1,8 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="people">Travellers</label>
+<input class="form-control" id="people" name="people" type="number" min="1" max="500" step="1" required value="{{ values.get('people', '') }}"></div>
+<div><label class="form-label" for="block">Seats per desired block</label>
+<input class="form-control" id="block" name="block" type="number" min="1" max="100" step="1" required value="{{ values.get('block', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Planning estimate only; actual seat allocation is not guaranteed.</p>{% endblock %}

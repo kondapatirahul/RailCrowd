@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="hour">Departure hour (24-hour clock)</label>
+<input class="form-control" id="hour" name="hour" type="number" min="0" max="23" step="1" required value="{{ values.get('hour', '') }}"></div>
+<div><label class="form-label" for="minute">Departure minute</label>
+<input class="form-control" id="minute" name="minute" type="number" min="0" max="59" step="1" required value="{{ values.get('minute', '') }}"></div>
+<div><label class="form-label" for="elapsed">Journey duration (minutes)</label>
+<input class="form-control" id="elapsed" name="elapsed" type="number" min="0" max="10080" step="1" required value="{{ values.get('elapsed', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Day +0 means departure day; uses local clock without timezone changes.</p>{% endblock %}

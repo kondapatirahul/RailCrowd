@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="gap">Original connection gap (minutes)</label>
+<input class="form-control" id="gap" name="gap" type="number" min="0" max="10080" step="1" required value="{{ values.get('gap', '') }}"></div>
+<div><label class="form-label" for="delay">Expected delay (minutes)</label>
+<input class="form-control" id="delay" name="delay" type="number" min="0" max="10080" step="1" required value="{{ values.get('delay', '') }}"></div>
+<div><label class="form-label" for="transfer">Required transfer time (minutes)</label>
+<input class="form-control" id="transfer" name="transfer" type="number" min="0" max="10080" step="1" required value="{{ values.get('transfer', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Use a current delay estimate from an official source.</p>{% endblock %}

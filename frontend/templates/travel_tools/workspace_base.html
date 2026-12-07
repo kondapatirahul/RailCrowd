@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ workspace.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace/base.css') }}">{% block workspace_head %}{% endblock %}{% endblock %}
+{% block content %}
+<a href="{{ url_for('travel_tools.workspace_index') }}">All passenger workspaces</a>
+<h1 class="mt-3">{{ workspace.title }}</h1><p>{{ workspace.description }}</p>
+<p class="small text-muted">Saved in this browser only. Avoid entering sensitive information. Export a copy before clearing browser data.</p>
+<div class="rc-workspace" data-workspace>
+<section class="card card-body"><h2 class="h5" data-form-title>Add entry</h2><form data-entry-form>{% block fields %}{% endblock %}<div class="d-flex gap-2 mt-3"><button class="btn btn-primary" type="submit">Save entry</button><button class="btn btn-outline-secondary" type="button" data-cancel hidden>Cancel edit</button></div></form><p role="status" data-status class="mt-2 mb-0"></p></section>
+<section class="card card-body"><h2 class="h5">Overview</h2><div data-summary aria-live="polite"></div></section>
+<section class="card card-body rc-workspace-list"><h2 class="h5">Saved entries</h2><label for="workspace-filter">Filter entries</label><input id="workspace-filter" class="form-control mb-3" type="search" data-filter><div class="table-responsive"><table class="table align-middle"><thead><tr>{% block columns %}{% endblock %}<th scope="col">Actions</th></tr></thead><tbody data-rows></tbody></table></div><p data-empty>No matching entries.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-primary" data-export>Export JSON</button><button type="button" class="btn btn-outline-danger" data-clear>Clear all</button></div></section>
+</div>
+<noscript>Enable JavaScript to use this browser-local workspace.</noscript>
+{% endblock %}
+{% block scripts %}{% block workspace_scripts %}{% endblock %}{% endblock %}

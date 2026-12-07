@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="first">First leg (minutes)</label>
+<input class="form-control" id="first" name="first" type="number" min="0" max="10080" step="1" required value="{{ values.get('first', '') }}"></div>
+<div><label class="form-label" for="second">Second leg (minutes)</label>
+<input class="form-control" id="second" name="second" type="number" min="0" max="10080" step="1" required value="{{ values.get('second', '') }}"></div>
+<div><label class="form-label" for="wait">Transfer waiting (minutes)</label>
+<input class="form-control" id="wait" name="wait" type="number" min="0" max="10080" step="1" required value="{{ values.get('wait', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Include transfer waiting separately from travel time.</p>{% endblock %}

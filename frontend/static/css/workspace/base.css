@@ -1,0 +1,7 @@
+.rc-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.rc-workspace-list { grid-column: 1 / -1; }
+.rc-workspace label { font-weight: 500; }
+.rc-workspace [data-summary] { white-space: pre-line; overflow-wrap: anywhere; }
+.rc-workspace td { overflow-wrap: anywhere; max-width: 24rem; }
+.rc-workspace [data-status] { min-height: 1.5em; }
+@media (max-width: 720px) { .rc-workspace { grid-template-columns: 1fr; } }
