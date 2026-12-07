@@ -29,14 +29,16 @@ def test_admin_cannot_open_passenger_dashboard(dashboard_client):
     assert response.status_code == 403
 
 
-def test_root_redirects_visitor_to_login(dashboard_client):
+def test_root_shows_public_landing_to_visitor(dashboard_client):
     response = dashboard_client.get("/")
-    assert response.status_code in (302, 303)
-    assert "/login" in response.headers["Location"]
+    assert response.status_code == 200
+    assert b"Plan your journey" in response.data
+    assert b"Join the community" in response.data
 
 
-def test_root_redirects_signed_in_passenger_to_dashboard(dashboard_client):
+def test_root_remains_public_for_signed_in_passenger(dashboard_client):
     sign_in(dashboard_client, "dashboardpassenger")
     response = dashboard_client.get("/")
-    assert response.status_code in (302, 303)
-    assert response.headers["Location"].endswith("/dashboard")
+    assert response.status_code == 200
+    assert b"Plan your journey" in response.data
+    assert dashboard_client.get("/dashboard").status_code == 200
