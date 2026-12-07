@@ -1,0 +1,8 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="distance">Route distance (km)</label>
+<input class="form-control" id="distance" name="distance" type="number" min="0" max="20000" step="0.01" required value="{{ values.get('distance', '') }}"></div>
+<div><label class="form-label" for="minutes">Total travel time (minutes)</label>
+<input class="form-control" id="minutes" name="minutes" type="number" min="1" max="10080" step="1" required value="{{ values.get('minutes', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Includes stops if the entered duration includes them.</p>{% endblock %}
