@@ -1,0 +1,10 @@
+{% extends "travel_tools/calculator_base.html" %}
+{% block fields %}
+<div><label class="form-label" for="bank">Power bank capacity (mAh)</label>
+<input class="form-control" id="bank" name="bank" type="number" min="1" max="100000" step="0.01" required value="{{ values.get('bank', '') }}"></div>
+<div><label class="form-label" for="device">Device battery capacity (mAh)</label>
+<input class="form-control" id="device" name="device" type="number" min="1" max="50000" step="0.01" required value="{{ values.get('device', '') }}"></div>
+<div><label class="form-label" for="efficiency">Assumed effective efficiency (%)</label>
+<input class="form-control" id="efficiency" name="efficiency" type="number" min="1" max="100" step="0.01" required value="{{ values.get('efficiency', '') }}"></div>
+{% endblock %}
+{% block guidance %}<p class="text-muted">Approximate only; assumes comparable nominal battery voltages.</p>{% endblock %}
