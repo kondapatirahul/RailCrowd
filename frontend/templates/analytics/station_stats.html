@@ -1,0 +1,9 @@
+{% extends "layouts/base.html" %}
+{% block title %}Station insights{% endblock %}
+{% block content %}
+<h1>Station insights</h1><p>Approved observations grouped by departure station. Community reports are not live occupancy measurements.</p>
+{% include "analytics/filters.html" %}
+{% include "analytics/summary.html" %}
+{% include "analytics/groups.html" %}
+<p><a class="btn btn-outline-primary" href="{{ url_for('analytics.station_stats_csv', days=days, train=train) }}">Download CSV</a></p>
+{% endblock %}
