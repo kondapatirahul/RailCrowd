@@ -1,0 +1,10 @@
+{% extends "travel_tools/workspace_base.html" %}
+{% block workspace_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/workspace/itinerary.css') }}">{% endblock %}
+{% block fields %}
+<div><label class="form-label" for="segment">Segment</label><input class="form-control" id="segment" name="segment" type="text" maxlength="100" required></div>
+<div><label class="form-label" for="departure">Departure</label><input class="form-control" id="departure" name="departure" type="datetime-local"  required></div>
+<div><label class="form-label" for="arrival">Arrival</label><input class="form-control" id="arrival" name="arrival" type="datetime-local"  required></div>
+<div><label class="form-label" for="mode">Mode</label><select class="form-select" id="mode" name="mode" required><option value="">Choose...</option><option>Train</option><option>Bus</option><option>Taxi</option><option>Walk</option><option>Other</option></select></div>
+{% endblock %}
+{% block columns %}<th scope="col">Segment</th><th scope="col">Departure</th><th scope="col">Arrival</th><th scope="col">Mode</th>{% endblock %}
+{% block workspace_scripts %}<script type="module" src="{{ url_for('static', filename='js/workspace/itinerary.mjs') }}"></script>{% endblock %}
