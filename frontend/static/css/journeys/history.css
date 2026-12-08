@@ -12,7 +12,7 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(130px, .8fr) 125px;
     align-items: center;
     gap: 15px;
-    padding: 15px 18px;
+    padding: 17px 20px;
     border-bottom: 1px solid #edf1f5;
 }
 
