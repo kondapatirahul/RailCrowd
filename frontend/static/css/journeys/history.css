@@ -66,6 +66,11 @@
 .history-repeat:hover {
     color: #245bd6;
 }
+.history-repeat:focus-visible {
+    outline: 2px solid #245bd6;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
 
 @media (max-width: 650px) {
     .history-row {
