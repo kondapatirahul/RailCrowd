@@ -45,7 +45,7 @@
 .history-row__meta {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     color: #7d8ba0;
     font-size: .62rem;
 }
