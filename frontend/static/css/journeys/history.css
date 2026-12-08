@@ -73,14 +73,17 @@
         gap: 10px;
         padding: 14px;
     }
+
     .history-row__meta {
         grid-column: 1;
     }
+
     .history-repeat {
         grid-column: 2;
         grid-row: 1 / span 2;
     }
 }
+
 .history-summary {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -106,7 +109,7 @@
 
 .history-summary span {
     color: #8b97a8;
-    font-size: .58rem;
+    font-size: .68rem;
 }
 
 @media (max-width: 600px) {
@@ -114,6 +117,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
 .saved-empty {
     display: flex;
     min-height: 280px;
