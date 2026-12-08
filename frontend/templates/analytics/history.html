@@ -1,3 +1,4 @@
+
 {% extends "layouts/base.html" %}
 {% block title %}My report history{% endblock %}
 {% block content %}
@@ -6,6 +7,31 @@
 {% include "analytics/period.html" %}
 {% include "analytics/summary.html" %}
 {% include "analytics/groups.html" %}
-<table class="table"><thead><tr><th>Train</th><th>Observed</th><th>Status</th><th>Crowd</th></tr></thead><tbody>
-{% for row in rows %}<tr><td>{{ row.train_number }}</td><td>{{ row.observed_at }}</td><td>{{ row.status }}</td><td>{{ row.crowd_level }}</td></tr>{% else %}<tr><td colspan="4">No reports in this period.</td></tr>{% endfor %}
-</tbody></table>{% endblock %}
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Train</th>
+                <th scope="col">Observed</th>
+                <th scope="col">Status</th>
+                <th scope="col">Crowd</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.train_number }}</td>
+                <td>{{ row.observed_at }}</td>
+                <td>{{ row.status }}</td>
+                <td>{{ row.crowd_level }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No reports in this period.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
