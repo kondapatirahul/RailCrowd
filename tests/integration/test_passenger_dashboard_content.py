@@ -83,3 +83,16 @@ def test_dashboard_shows_verified_email_status(dashboard_app, dashboard_client):
     assert b"Email verification" in response.data
     assert b"Verified" in response.data
     assert b"Not verified" not in response.data
+
+
+def test_dashboard_shows_passenger_account_type(dashboard_app, dashboard_client):
+    _create_account(dashboard_app)
+    dashboard_client.post(
+        "/login",
+        data={"identifier": "rahulpassenger", "password": "StrongPass123"},
+    )
+
+    response = dashboard_client.get("/dashboard")
+    assert response.status_code == 200
+    assert b"Account type" in response.data
+    assert b"Passenger" in response.data
