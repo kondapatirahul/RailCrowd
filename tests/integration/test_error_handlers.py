@@ -41,3 +41,29 @@ def test_unexpected_error_does_not_expose_exception_details():
         "An unexpected error occurred. Please try again later."
     )
     assert "private diagnostic detail" not in response.get_data(as_text=True)
+
+def test_browser_request_gets_safe_json_404():
+    response = _client().get(
+        "/missing-page",
+        headers={"Accept": "text/html"},
+    )
+
+    assert response.status_code == 404
+    assert response.is_json
+    assert response.get_json()["error"]["type"] == "NotFound"
+
+
+def test_health_subpath_errors_return_json():
+    response = _client().get("/health/missing")
+
+    assert response.status_code == 404
+    assert response.is_json
+    assert response.get_json()["error"]["code"] == 404
+
+
+def test_unexpected_error_is_logged_without_exposing_details(caplog):
+    response = _client().get("/test/raise")
+
+    assert response.status_code == 500
+    assert "Unhandled application exception" in caplog.text
+    assert "private diagnostic detail" not in response.get_data(as_text=True)
