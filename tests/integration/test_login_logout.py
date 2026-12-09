@@ -86,3 +86,31 @@ def test_logout_clears_session(client, passenger):
     response = client.post("/logout", follow_redirects=True)
     assert response.status_code == 200
     assert b"You have been signed out" in response.data
+
+@pytest.mark.parametrize(
+    "next_url",
+    ["//evil.example/path", "/%5C%5Cevil.example/path"],
+)
+def test_scheme_relative_and_backslash_redirects_are_rejected(
+    client, passenger, next_url
+):
+    response = client.post(
+        f"/login?next={next_url}",
+        data={"identifier": "testpassenger", "password": "StrongPass123"},
+        follow_redirects=False,
+    )
+
+    assert response.status_code in (302, 303)
+    assert response.headers["Location"].startswith("/")
+    assert "evil.example" not in response.headers["Location"]
+
+
+def test_safe_local_next_url_is_preserved(client, passenger):
+    response = client.post(
+        "/login?next=/health/live",
+        data={"identifier": "testpassenger", "password": "StrongPass123"},
+        follow_redirects=False,
+    )
+
+    assert response.status_code in (302, 303)
+    assert response.headers["Location"] == "/health/live"
