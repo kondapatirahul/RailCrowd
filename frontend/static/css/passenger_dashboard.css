@@ -187,3 +187,19 @@
     .rc-stat-value { font-size: 1rem; }
     .rc-panel { padding: 16px; }
 }
+
+.rc-verification-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 700;
+}
+.rc-verification-status.is-verified {
+    color: #137a55;
+    background: #e8f7f0;
+}
+.rc-verification-status.is-unverified {
+    color: #a56816;
+    background: #fff4df;
+}
