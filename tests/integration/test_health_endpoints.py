@@ -33,3 +33,33 @@ def test_health_summary_returns_service_status():
 
     assert response.status_code == 200
     assert response.get_json()["service"] == "railcrowd-api"
+
+
+def test_readiness_returns_503_when_database_is_unavailable(monkeypatch):
+    from sqlalchemy.exc import OperationalError
+    from backend.app.extensions import db
+
+    def fail_query(*args, **kwargs):
+        raise OperationalError("SELECT 1", {}, Exception("database unavailable"))
+
+    monkeypatch.setattr(db.session, "execute", fail_query)
+    response = _client().get("/health/ready")
+
+    assert response.status_code == 503
+    assert response.get_json()["status"] == "unavailable"
+    assert response.get_json()["dependencies"]["database"] == "unavailable"
+
+
+def test_health_summary_returns_503_when_database_is_unavailable(monkeypatch):
+    from sqlalchemy.exc import OperationalError
+    from backend.app.extensions import db
+
+    def fail_query(*args, **kwargs):
+        raise OperationalError("SELECT 1", {}, Exception("database unavailable"))
+
+    monkeypatch.setattr(db.session, "execute", fail_query)
+    response = _client().get("/health")
+
+    assert response.status_code == 503
+    assert response.get_json()["status"] == "degraded"
+    assert response.get_json()["dependencies"]["database"] == "unavailable"
