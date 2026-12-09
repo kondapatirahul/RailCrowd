@@ -96,3 +96,20 @@ def test_dashboard_shows_passenger_account_type(dashboard_app, dashboard_client)
     assert response.status_code == 200
     assert b"Account type" in response.data
     assert b"Passenger" in response.data
+
+
+def test_dashboard_shows_all_quick_action_links(dashboard_app, dashboard_client):
+    _create_account(dashboard_app)
+    dashboard_client.post(
+        "/login",
+        data={"identifier": "rahulpassenger", "password": "StrongPass123"},
+    )
+
+    response = dashboard_client.get("/dashboard")
+    assert response.status_code == 200
+    assert b"Report train crowd" in response.data
+    assert b"My contributions" in response.data
+    assert b"Find trains" in response.data
+    assert b"/reports/new" in response.data
+    assert b"/reports/mine" in response.data
+    assert b"/trains/" in response.data
