@@ -52,3 +52,16 @@ def test_dashboard_does_not_claim_fake_contribution_count(dashboard_app, dashboa
     response = dashboard_client.get("/dashboard")
     assert b">0<" in response.data
     assert b"0 reports" not in response.data.lower()
+
+
+def test_dashboard_shows_email_verification_status(dashboard_app, dashboard_client):
+    _create_account(dashboard_app)
+    dashboard_client.post(
+        "/login",
+        data={"identifier": "rahulpassenger", "password": "StrongPass123"},
+    )
+
+    response = dashboard_client.get("/dashboard")
+    assert response.status_code == 200
+    assert b"Email verification" in response.data
+    assert b"Not verified" in response.data
