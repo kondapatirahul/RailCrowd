@@ -173,3 +173,37 @@ def test_invalid_feedback_choice_is_rejected(
 
     with dashboard_app.app_context():
         assert CrowdReportVote.query.filter_by(report_id=report_id).count() == 0
+
+
+def test_pending_report_cannot_receive_feedback(
+    dashboard_app, dashboard_client
+):
+    report_id = _seed_approved_report(dashboard_app)
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    with dashboard_app.app_context():
+        report = db.session.get(CrowdReport, report_id)
+        report.status = "pending"
+        db.session.commit()
+
+    response = dashboard_client.post(
+        f"/reports/{report_id}/feedback",
+        data={"vote_type": "confirm"},
+    )
+
+    assert response.status_code in (302, 303)
+    with dashboard_app.app_context():
+        assert CrowdReportVote.query.filter_by(report_id=report_id).count() == 0
+
+
+def test_feedback_for_missing_report_returns_404(
+    dashboard_app, dashboard_client
+):
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    response = dashboard_client.post(
+        "/reports/99999/feedback",
+        data={"vote_type": "confirm"},
+    )
+
+    assert response.status_code == 404
