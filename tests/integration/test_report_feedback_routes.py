@@ -82,3 +82,94 @@ def test_report_author_cannot_submit_feedback(dashboard_app, dashboard_client):
     assert response.status_code in (302, 303)
     with dashboard_app.app_context():
         assert db.session.query(CrowdReportVote).filter_by(report_id=report_id).count() == 0
+
+def _login_as_feedback_passenger(app, client):
+    with app.app_context():
+        voter = User(
+            full_name="Feedback Passenger",
+            username="feedbackpassenger",
+            email="feedback@example.com",
+            role="passenger",
+        )
+        voter.set_password("StrongPass123")
+        db.session.add(voter)
+        db.session.commit()
+
+    client.post(
+        "/login",
+        data={
+            "identifier": "feedbackpassenger",
+            "password": "StrongPass123",
+        },
+    )
+
+
+def test_passenger_can_confirm_another_approved_report(
+    dashboard_app, dashboard_client
+):
+    report_id = _seed_approved_report(dashboard_app)
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    response = dashboard_client.post(
+        f"/reports/{report_id}/feedback",
+        data={"vote_type": "confirm"},
+    )
+
+    assert response.status_code in (302, 303)
+    with dashboard_app.app_context():
+        vote = CrowdReportVote.query.filter_by(report_id=report_id).one()
+        assert vote.vote_type == "confirm"
+
+
+def test_repeated_feedback_does_not_create_duplicate_votes(
+    dashboard_app, dashboard_client
+):
+    report_id = _seed_approved_report(dashboard_app)
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    for _ in range(2):
+        dashboard_client.post(
+            f"/reports/{report_id}/feedback",
+            data={"vote_type": "confirm"},
+        )
+
+    with dashboard_app.app_context():
+        votes = CrowdReportVote.query.filter_by(report_id=report_id).all()
+        assert len(votes) == 1
+        assert votes[0].vote_type == "confirm"
+
+
+def test_passenger_can_update_existing_feedback_vote(
+    dashboard_app, dashboard_client
+):
+    report_id = _seed_approved_report(dashboard_app)
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    dashboard_client.post(
+        f"/reports/{report_id}/feedback",
+        data={"vote_type": "confirm"},
+    )
+    dashboard_client.post(
+        f"/reports/{report_id}/feedback",
+        data={"vote_type": "flag"},
+    )
+
+    with dashboard_app.app_context():
+        votes = CrowdReportVote.query.filter_by(report_id=report_id).all()
+        assert len(votes) == 1
+        assert votes[0].vote_type == "flag"
+
+
+def test_invalid_feedback_choice_is_rejected(
+    dashboard_app, dashboard_client
+):
+    report_id = _seed_approved_report(dashboard_app)
+    _login_as_feedback_passenger(dashboard_app, dashboard_client)
+
+    dashboard_client.post(
+        f"/reports/{report_id}/feedback",
+        data={"vote_type": "invalid"},
+    )
+
+    with dashboard_app.app_context():
+        assert CrowdReportVote.query.filter_by(report_id=report_id).count() == 0
