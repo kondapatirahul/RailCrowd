@@ -91,3 +91,41 @@ def test_public_registration_cannot_create_admin(client):
     assert response.status_code == 200
     user = User.query.filter_by(username="testpassenger").one()
     assert user.role == "passenger"
+
+def test_duplicate_email_is_rejected(client):
+    _register(client)
+    response = _register(
+        client,
+        username="anotherpassenger",
+        email=" PASSENGER@example.com ",
+    )
+
+    assert response.status_code == 409
+    assert b"email address is already registered" in response.data
+    assert User.query.count() == 1
+
+
+@pytest.mark.parametrize("email", ["invalid-email", "missing-domain@", "@example.com"])
+def test_invalid_email_is_rejected(client, email):
+    response = _register(client, email=email)
+
+    assert response.status_code == 200
+    assert User.query.count() == 0
+
+
+def test_short_password_is_rejected(client):
+    response = _register(
+        client,
+        password="short",
+        confirm_password="short",
+    )
+
+    assert response.status_code == 200
+    assert User.query.count() == 0
+
+
+def test_username_with_invalid_characters_is_rejected(client):
+    response = _register(client, username="invalid username!")
+
+    assert response.status_code == 200
+    assert User.query.count() == 0
